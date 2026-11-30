@@ -46,6 +46,12 @@ class CalculatorPage:
     def get_result_text(self):
         return self.driver.find_element(*self._result).text
 
+    def get_first_number(self):
+        return self.driver.find_element(*self._field_a).get_attribute("value")
+
+    def get_second_number(self):
+        return self.driver.find_element(*self._field_b).get_attribute("value")
+
     
     
         
