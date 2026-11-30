@@ -6,7 +6,7 @@ class DatabaseRepository(DatabaseInterface):
     
     def __init__(self, db_path):
         self.conn = sqlite3.connect(db_path)
-        self.conn.row_factory = sqlite3.Row
+        self.conn.row_factory = sqlite3.Row #позволяет обращаться к результатам запроса по имени колонки (row['id']) и конвертировать в dict через dict(row)
         self.create_table()
 
     def create_table(self):
